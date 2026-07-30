@@ -4,7 +4,7 @@ import "google/protobuf/struct.proto";
 
 package v1;
 
-option go_package = "github.com/satriaardiperdana-2020/go-save-json-postgresql/gen/go/grpc/v1";
+option go_package = "github.com/satriaardiperdana-2020/go-save-json-proto-postgresql/gen/go/grpc/v1";
 
 message NoteItem {
   string label = 1;
@@ -18,6 +18,6 @@ message TbtopNote {
 }
 
 // Wrapper to match the exact JSON key "tbtopNote"
-message CreateProductRequest {
-  TbtopNote tbtop_note = 1 [json_name = "tbtopNote"];
-}
+//message CreateProductRequest {
+ // TbtopNote tbtop_note = 1 [json_name = "tbtopNote"];
+//}

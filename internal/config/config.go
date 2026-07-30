@@ -1,9 +1,8 @@
 package config
 
 import (
-	"os"
-
 	"gopkg.in/yaml.v3"
+	"os"
 )
 
 type Config struct {
@@ -19,7 +18,6 @@ type DatabaseConfig struct {
 	URL string `yaml:"url"`
 }
 
-// Load reads the YAML configuration file
 func Load(path string) (*Config, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {

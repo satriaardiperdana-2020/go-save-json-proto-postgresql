@@ -11,31 +11,26 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
-
 	"github.com/satriaardiperdana-2020/go-save-json-proto-postgresql/internal/config"
 	"github.com/satriaardiperdana-2020/go-save-json-proto-postgresql/internal/handler"
 	"github.com/satriaardiperdana-2020/go-save-json-proto-postgresql/internal/store"
 )
 
 func main() {
-	// 1. Load configuration
 	cfg, err := config.Load("config-development.yaml")
 	if err != nil {
 		log.Fatal("Failed to load config:", err)
 	}
 
-	// 2. Connect to database
 	pool, err := pgxpool.New(context.Background(), cfg.Database.URL)
 	if err != nil {
 		log.Fatal("Failed to connect to database:", err)
 	}
 	defer pool.Close()
 
-	// 3. Initialize store and handler
 	st := store.NewStore(pool)
 	productHandler := &handler.ProductHandler{Store: st}
 
-	// 4. Setup Echo server
 	e := echo.New()
 	e.Use(middleware.Logger())
 	e.Use(middleware.Recover())
@@ -45,10 +40,8 @@ func main() {
 		AllowHeaders: []string{"Content-Type", "Authorization"},
 	}))
 
-	// 5. Register routes
 	e.POST("/api/v1/products", productHandler.CreateProduct)
 
-	// 6. Start server
 	go func() {
 		port := cfg.Server.Port
 		if port == "" {
@@ -59,7 +52,6 @@ func main() {
 		}
 	}()
 
-	// 7. Graceful shutdown
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, os.Interrupt)
 	<-quit
