@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS public.tb_transaction_order_product;

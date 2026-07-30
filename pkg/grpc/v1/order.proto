@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+import "google/protobuf/struct.proto";
+
+package v1;
+
+option go_package = "github.com/satriaardiperdana-2020/go-save-json-postgresql/gen/go/grpc/v1";
+
+message NoteItem {
+  string label = 1;
+  int32 qty = 2;
+}
+
+message TbtopNote {
+  repeated NoteItem regular = 1;
+  google.protobuf.Struct promo = 2;
+  repeated NoteItem summary = 3;
+}
+
+// The product message – only the note as a string (client sends it that way)
+message TbTransactionOrderProduct {
+  string tbtop_note = 1 [json_name = "tbtopNote"];
+}

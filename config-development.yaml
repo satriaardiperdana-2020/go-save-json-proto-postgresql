@@ -1,0 +1,5 @@
+server:
+  port: "8080"
+
+database:
+  url: "postgres://postgres:123040069@localhost:5432/postgres?sslmode=disable"

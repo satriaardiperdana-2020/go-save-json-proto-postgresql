@@ -1,0 +1,15 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "sqlc/migrations/"
+    queries: "sqlc/queries/queries.sql"
+    gen:
+      go:
+        package: "postgresql"
+        out: "../internal/repository/postgresql"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        overrides:
+          - column: "tb_transaction_order_product.tbtop_note"
+            go_type: "json.RawMessage"
+            nullable: false
