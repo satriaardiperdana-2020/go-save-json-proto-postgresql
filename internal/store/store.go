@@ -18,6 +18,10 @@ func NewStore(pool *pgxpool.Pool) *Store {
 	}
 }
 
-func (s *Store) CreateTransactionOrderProduct(ctx context.Context, params postgresql.CreateTransactionOrderProductParams) (*postgresql.TbTransactionOrderProduct, error) {
-	return s.Queries.CreateTransactionOrderProduct(ctx, params)
+func (s *Store) CreateTransactionOrderProduct(ctx context.Context, tbtopNote []byte) (*postgresql.TbTransactionOrderProduct, error) {
+	result, err := s.Queries.CreateTransactionOrderProduct(ctx, tbtopNote)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
 }

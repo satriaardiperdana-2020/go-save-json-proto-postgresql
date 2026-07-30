@@ -134,28 +134,28 @@ func (x *TbtopNote) GetSummary() []*NoteItem {
 	return nil
 }
 
-// The product message – only the note as a string (client sends it that way)
-type TbTransactionOrderProduct struct {
+// Wrapper to match the exact JSON key "tbtopNote"
+type CreateProductRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TbtopNote     string                 `protobuf:"bytes,1,opt,name=tbtop_note,json=tbtopNote,proto3" json:"tbtop_note,omitempty"`
+	TbtopNote     *TbtopNote             `protobuf:"bytes,1,opt,name=tbtop_note,json=tbtopNote,proto3" json:"tbtop_note,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TbTransactionOrderProduct) Reset() {
-	*x = TbTransactionOrderProduct{}
+func (x *CreateProductRequest) Reset() {
+	*x = CreateProductRequest{}
 	mi := &file_order_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TbTransactionOrderProduct) String() string {
+func (x *CreateProductRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TbTransactionOrderProduct) ProtoMessage() {}
+func (*CreateProductRequest) ProtoMessage() {}
 
-func (x *TbTransactionOrderProduct) ProtoReflect() protoreflect.Message {
+func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_order_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -167,16 +167,16 @@ func (x *TbTransactionOrderProduct) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TbTransactionOrderProduct.ProtoReflect.Descriptor instead.
-func (*TbTransactionOrderProduct) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateProductRequest.ProtoReflect.Descriptor instead.
+func (*CreateProductRequest) Descriptor() ([]byte, []int) {
 	return file_order_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *TbTransactionOrderProduct) GetTbtopNote() string {
+func (x *CreateProductRequest) GetTbtopNote() *TbtopNote {
 	if x != nil {
 		return x.TbtopNote
 	}
-	return ""
+	return nil
 }
 
 var File_order_proto protoreflect.FileDescriptor
@@ -190,10 +190,10 @@ const file_order_proto_rawDesc = "" +
 	"\tTbtopNote\x12&\n" +
 	"\aregular\x18\x01 \x03(\v2\f.v1.NoteItemR\aregular\x12-\n" +
 	"\x05promo\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05promo\x12&\n" +
-	"\asummary\x18\x03 \x03(\v2\f.v1.NoteItemR\asummary\":\n" +
-	"\x19TbTransactionOrderProduct\x12\x1d\n" +
+	"\asummary\x18\x03 \x03(\v2\f.v1.NoteItemR\asummary\"D\n" +
+	"\x14CreateProductRequest\x12,\n" +
 	"\n" +
-	"tbtop_note\x18\x01 \x01(\tR\ttbtopNoteBJZHgithub.com/satriaardiperdana-2020/go-save-json-postgresql/gen/go/grpc/v1b\x06proto3"
+	"tbtop_note\x18\x01 \x01(\v2\r.v1.TbtopNoteR\ttbtopNoteBJZHgithub.com/satriaardiperdana-2020/go-save-json-postgresql/gen/go/grpc/v1b\x06proto3"
 
 var (
 	file_order_proto_rawDescOnce sync.Once
@@ -209,20 +209,21 @@ func file_order_proto_rawDescGZIP() []byte {
 
 var file_order_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_order_proto_goTypes = []any{
-	(*NoteItem)(nil),                  // 0: v1.NoteItem
-	(*TbtopNote)(nil),                 // 1: v1.TbtopNote
-	(*TbTransactionOrderProduct)(nil), // 2: v1.TbTransactionOrderProduct
-	(*structpb.Struct)(nil),           // 3: google.protobuf.Struct
+	(*NoteItem)(nil),             // 0: v1.NoteItem
+	(*TbtopNote)(nil),            // 1: v1.TbtopNote
+	(*CreateProductRequest)(nil), // 2: v1.CreateProductRequest
+	(*structpb.Struct)(nil),      // 3: google.protobuf.Struct
 }
 var file_order_proto_depIdxs = []int32{
 	0, // 0: v1.TbtopNote.regular:type_name -> v1.NoteItem
 	3, // 1: v1.TbtopNote.promo:type_name -> google.protobuf.Struct
 	0, // 2: v1.TbtopNote.summary:type_name -> v1.NoteItem
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	1, // 3: v1.CreateProductRequest.tbtop_note:type_name -> v1.TbtopNote
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_order_proto_init() }

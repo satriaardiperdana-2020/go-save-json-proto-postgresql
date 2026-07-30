@@ -17,7 +17,7 @@ message TbtopNote {
   repeated NoteItem summary = 3;
 }
 
-// The product message – only the note as a string (client sends it that way)
-message TbTransactionOrderProduct {
-  string tbtop_note = 1 [json_name = "tbtopNote"];
+// Wrapper to match the exact JSON key "tbtopNote"
+message CreateProductRequest {
+  TbtopNote tbtop_note = 1 [json_name = "tbtopNote"];
 }
