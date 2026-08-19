@@ -18,10 +18,18 @@ func NewStore(pool *pgxpool.Pool) *Store {
 	}
 }
 
-func (s *Store) CreateTransactionOrderProduct(ctx context.Context, tbtopNote []byte) (*postgresql.TbTransactionOrderProduct, error) {
-	result, err := s.Queries.CreateTransactionOrderProduct(ctx, tbtopNote)
+func (s *Store) CreateTransactionOrderProduct(ctx context.Context, tbtopQuantity int32, tbtopNote []byte) (*postgresql.TbTransactionOrderProduct, error) {
+	result, err := s.Queries.CreateTransactionOrderProduct(ctx, postgresql.CreateTransactionOrderProductParams{
+		TbtopNote:     tbtopNote,
+		TbtopQuantity: tbtopQuantity,
+	})
 	if err != nil {
 		return nil, err
 	}
 	return &result, nil
+}
+
+// GetProductSummary fetches a single product summary by ID
+func (s *Store) GetProductSummary(ctx context.Context, id int64) (postgresql.GetProductSummaryRow, error) {
+	return s.Queries.GetProductSummary(ctx, id)
 }

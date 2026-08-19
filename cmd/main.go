@@ -41,6 +41,7 @@ func main() {
 	}))
 
 	e.POST("/api/v1/products", productHandler.CreateProduct)
+	e.GET("/api/v1/products/:id/summary", productHandler.GetProductSummary)
 
 	go func() {
 		port := cfg.Server.Port

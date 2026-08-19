@@ -6,18 +6,19 @@ package v1;
 
 option go_package = "github.com/satriaardiperdana-2020/go-save-json-proto-postgresql/gen/go/grpc/v1";
 
-message NoteItem {
-  string label = 1;
-  int32 qty = 2;
+message TbTransactionOrderProduct {
+  int32 tbtopId = 1;
+  int32 tbtopQty = 2;
+  TbtopNote tbtop_note = 3;
 }
 
 message TbtopNote {
   repeated NoteItem regular = 1;
-  google.protobuf.Struct promo = 2;
+  google.protobuf.Struct promo = 2;  // Dynamic map with keys like "SAT://xxx1"
   repeated NoteItem summary = 3;
 }
 
-// Wrapper to match the exact JSON key "tbtopNote"
-//message CreateProductRequest {
- // TbtopNote tbtop_note = 1 [json_name = "tbtopNote"];
-//}
+message NoteItem {
+  string variant = 1;
+  int32 qty = 2;
+}
